@@ -1,0 +1,182 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Core Brand Colors */
+    --background: 40 33% 99%;
+    --foreground: 222 47% 11%;
+    
+    /* Reading Surface - Cream/Off-white for eye comfort */
+    --surface-reading: 48 33% 97%;
+    --surface-elevated: 0 0% 100%;
+    
+    /* Primary - Deep Indigo */
+    --primary: 245 58% 51%;
+    --primary-foreground: 0 0% 100%;
+    --primary-muted: 245 58% 96%;
+    
+    /* Secondary - Slate */
+    --secondary: 215 20% 95%;
+    --secondary-foreground: 222 47% 11%;
+    
+    /* Muted */
+    --muted: 220 14% 96%;
+    --muted-foreground: 220 9% 46%;
+    
+    /* Accent Colors for Tags */
+    --accent-blue: 213 94% 94%;
+    --accent-blue-foreground: 213 94% 35%;
+    --accent-green: 142 76% 94%;
+    --accent-green-foreground: 142 69% 28%;
+    --accent-orange: 32 98% 94%;
+    --accent-orange-foreground: 25 95% 38%;
+    --accent-purple: 270 91% 95%;
+    --accent-purple-foreground: 271 81% 45%;
+    
+    /* UI Elements */
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    --accent: 245 58% 96%;
+    --accent-foreground: 245 58% 51%;
+    
+    /* Destructive */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    
+    /* Borders & Inputs */
+    --border: 220 13% 91%;
+    --border-subtle: 220 13% 95%;
+    --input: 220 13% 91%;
+    --ring: 245 58% 51%;
+    
+    /* Radius */
+    --radius: 0.75rem;
+    
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 hsl(222 47% 11% / 0.03);
+    --shadow-md: 0 4px 6px -1px hsl(222 47% 11% / 0.05), 0 2px 4px -2px hsl(222 47% 11% / 0.05);
+    --shadow-lg: 0 10px 15px -3px hsl(222 47% 11% / 0.06), 0 4px 6px -4px hsl(222 47% 11% / 0.06);
+    --shadow-xl: 0 20px 25px -5px hsl(222 47% 11% / 0.08), 0 8px 10px -6px hsl(222 47% 11% / 0.08);
+    --shadow-card-hover: 0 20px 40px -12px hsl(245 58% 51% / 0.15);
+    
+    /* Sidebar */
+    --sidebar-background: 220 14% 98%;
+    --sidebar-foreground: 222 47% 11%;
+    --sidebar-primary: 245 58% 51%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 245 58% 96%;
+    --sidebar-accent-foreground: 245 58% 51%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 245 58% 51%;
+  }
+
+  .dark {
+    --background: 222 47% 6%;
+    --foreground: 210 40% 98%;
+    --surface-reading: 222 47% 8%;
+    --surface-elevated: 222 47% 10%;
+    
+    --primary: 245 58% 60%;
+    --primary-foreground: 0 0% 100%;
+    --primary-muted: 245 58% 15%;
+    
+    --secondary: 217 33% 15%;
+    --secondary-foreground: 210 40% 98%;
+    
+    --muted: 217 33% 15%;
+    --muted-foreground: 215 20% 65%;
+    
+    --card: 222 47% 8%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222 47% 8%;
+    --popover-foreground: 210 40% 98%;
+    --accent: 217 33% 15%;
+    --accent-foreground: 210 40% 98%;
+    
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 210 40% 98%;
+    
+    --border: 217 33% 18%;
+    --border-subtle: 217 33% 12%;
+    --input: 217 33% 18%;
+    --ring: 245 58% 60%;
+    
+    --sidebar-background: 222 47% 8%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 245 58% 60%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 217 33% 15%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 217 33% 18%;
+    --sidebar-ring: 245 58% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading font-semibold tracking-tight;
+  }
+  
+  .prose-reading {
+    @apply font-serif text-foreground leading-relaxed;
+    font-size: 1.125rem;
+    line-height: 1.8;
+  }
+  
+  .prose-reading p {
+    @apply mb-6;
+  }
+  
+  .prose-reading h2 {
+    @apply font-heading text-2xl font-bold mt-12 mb-4;
+  }
+  
+  .prose-reading h3 {
+    @apply font-heading text-xl font-semibold mt-8 mb-3;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  .gradient-primary {
+    background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(271 81% 56%) 100%);
+  }
+  
+  .gradient-text {
+    background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(271 81% 56%) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .surface-reading {
+    background-color: hsl(var(--surface-reading));
+  }
+  
+  .surface-elevated {
+    background-color: hsl(var(--surface-elevated));
+  }
+  
+  .shadow-card {
+    box-shadow: var(--shadow-md);
+  }
+  
+  .shadow-card-hover {
+    box-shadow: var(--shadow-card-hover);
+  }
+}
